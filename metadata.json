@@ -1,0 +1,9 @@
+{
+  "name": "ESOKO",
+  "description": "A unified platform for digital payments, inventory management, reporting, and analytics in Rwanda. Supports QR codes, manual product codes, and incentive programs.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

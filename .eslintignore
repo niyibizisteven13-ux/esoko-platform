@@ -1,0 +1,8 @@
+dist/
+node_modules/
+*.config.js
+*.config.cjs
+*.config.ts
+coverage/
+*.test.ts
+*.spec.ts

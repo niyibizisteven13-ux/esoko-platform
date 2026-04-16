@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user in the ESOKO Wallet system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique identifier for the user." },
+        "name": { "type": "string", "description": "The full name of the user." },
+        "email": { "type": "string", "format": "email", "description": "The email address of the user." },
+        "role": { "type": "string", "enum": ["trader", "customer", "manager"], "description": "The role of the user." },
+        "walletBalance": { "type": "number", "description": "The current balance in the user's wallet." },
+        "tin": { "type": "string", "description": "Tax Identification Number (for traders)." },
+        "phone": { "type": "string", "description": "The phone number of the user." },
+        "businessName": { "type": "string", "description": "The name of the trader's business." },
+        "businessAddress": { "type": "string", "description": "The physical address of the business." },
+        "businessCategory": { "type": "string", "description": "The category of the business (e.g. Retail, Wholesale)." },
+        "tier": { "type": "string", "enum": ["free", "premium"], "description": "The subscription tier of the user." },
+        "points": { "type": "number", "description": "Loyalty points earned by the user." },
+        "status": { "type": "string", "enum": ["active", "suspended"], "description": "The status of the user account." },
+        "category": { "type": "string", "enum": ["individual", "organization", "business"], "description": "The category of the user (for customers)." },
+        "appNumber": { "type": "string", "description": "A unique 8-digit application number for P2P transfers." },
+        "transactionPin": { "type": "string", "description": "A 4-6 digit PIN for authorizing transactions." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The time the user account was created." }
+      },
+      "required": ["uid", "name", "email", "role", "walletBalance", "appNumber", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Represents a product listed by a trader.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the product." },
+        "traderId": { "type": "string", "description": "The UID of the trader who owns the product." },
+        "name": { "type": "string", "description": "The name of the product." },
+        "price": { "type": "number", "description": "The price of the product." },
+        "stock": { "type": "number", "description": "The current stock quantity." },
+        "code": { "type": "string", "description": "The unique product code." },
+        "category": { "type": "string", "description": "The category of the product." },
+        "description": { "type": "string", "description": "A description of the product." },
+        "imageUrl": { "type": "string", "description": "Product image URL (max 1000 chars)." },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "price": { "type": "number" },
+              "stock": { "type": "number" }
+            }
+          },
+          "description": "Product variations like size or color."
+        }
+      },
+      "required": ["traderId", "name", "price", "stock", "code"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Represents a financial transaction in the wallet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the transaction." },
+        "userId": { "type": "string", "description": "The UID of the user involved in the transaction." },
+        "amount": { "type": "number", "description": "The amount of the transaction." },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "payment", "transfer"], "description": "The type of transaction." },
+        "method": { "type": "string", "description": "The payment method used." },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"], "description": "The status of the transaction." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "The time the transaction occurred." },
+        "recipientId": { "type": "string", "description": "The UID of the recipient (for transfers)." },
+        "fee": { "type": "number", "description": "The fee charged for the transaction." }
+      },
+      "required": ["userId", "amount", "type", "status", "timestamp"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Represents a purchase made by a customer from a trader.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the purchase." },
+        "customerId": { "type": "string", "description": "The UID of the customer." },
+        "traderId": { "type": "string", "description": "The UID of the trader." },
+        "productId": { "type": "string", "description": "The ID of the product purchased." },
+        "amount": { "type": "number", "description": "The total amount of the purchase." },
+        "quantity": { "type": "number", "description": "The quantity purchased." },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"], "description": "The status of the purchase report." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "The time of the purchase." },
+        "vatAmount": { "type": "number", "description": "The VAT amount included in the purchase." },
+        "isDelivery": { "type": "boolean", "description": "Whether the purchase requires delivery." },
+        "deliveryAddress": { "type": "string", "description": "The delivery address for the purchase." },
+        "deliveryFeesApply": { "type": "boolean", "description": "Whether delivery fees apply to this purchase." },
+        "notes": { "type": "string", "description": "Additional notes from the customer." }
+      },
+      "required": ["customerId", "traderId", "productId", "amount", "quantity", "status", "timestamp"]
+    },
+    "Payroll": {
+      "title": "Payroll",
+      "description": "Represents a payroll record for an employee.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the payroll record." },
+        "traderId": { "type": "string", "description": "The UID of the trader." },
+        "employeeId": { "type": "string", "description": "The unique identifier for the employee." },
+        "employeeName": { "type": "string", "description": "The name of the employee." },
+        "baseSalary": { "type": "number", "description": "The base salary amount." },
+        "commissions": { "type": "number", "description": "Commissions earned." },
+        "bonuses": { "type": "number", "description": "Bonuses earned." },
+        "taxes": { "type": "number", "description": "Taxes deducted." },
+        "netSalary": { "type": "number", "description": "The final net salary amount." },
+        "status": { "type": "string", "enum": ["paid", "unpaid"], "description": "The payment status." },
+        "month": { "type": "string", "description": "The month and year for this record." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "The time the record was created." }
+      },
+      "required": ["traderId", "employeeName", "baseSalary", "netSalary", "status", "month", "timestamp"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Represents an employee record for a trader.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the employee." },
+        "traderId": { "type": "string", "description": "The UID of the trader who owns the record." },
+        "name": { "type": "string", "description": "The full name of the employee." },
+        "position": { "type": "string", "description": "The job position of the employee." },
+        "baseSalary": { "type": "number", "description": "The default base salary for the employee." },
+        "tin": { "type": "string", "description": "The Tax Identification Number of the employee." },
+        "phone": { "type": "string", "description": "The phone number of the employee." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The time the record was created." }
+      },
+      "required": ["traderId", "name", "baseSalary", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Represents a notification for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the notification." },
+        "userId": { "type": "string", "description": "The UID of the user receiving the notification." },
+        "message": { "type": "string", "description": "The notification message." },
+        "type": { "type": "string", "description": "The type of notification." },
+        "read": { "type": "boolean", "description": "Whether the notification has been read." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "The time the notification was sent." }
+      },
+      "required": ["userId", "message", "type", "read", "timestamp"]
+    },
+    "LinkedAccount": {
+      "title": "LinkedAccount",
+      "description": "Represents a linked payment account for a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the linked account." },
+        "userId": { "type": "string", "description": "The UID of the user who owns the account." },
+        "type": { "type": "string", "enum": ["bank", "momo", "regional_momo", "wallet", "card", "utility", "remittance"], "description": "The type of account." },
+        "provider": { "type": "string", "description": "The name of the service provider." },
+        "accountNumber": { "type": "string", "description": "The account number or phone number." },
+        "accountName": { "type": "string", "description": "The name of the account holder." },
+        "isDefault": { "type": "boolean", "description": "Whether this is the default account for transactions." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The time the account was linked." }
+      },
+      "required": ["userId", "type", "provider", "accountNumber", "accountName", "isDefault", "createdAt"]
+    },
+    "IncentiveProgram": {
+      "title": "IncentiveProgram",
+      "description": "Represents an incentive or loyalty program created by a trader.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the program." },
+        "traderId": { "type": "string", "description": "The UID of the trader who owns the program." },
+        "name": { "type": "string", "description": "The name of the incentive program." },
+        "description": { "type": "string", "description": "A description of the program." },
+        "type": { "type": "string", "enum": ["points", "bulk_discount", "tiered_loyalty"], "description": "The type of incentive." },
+        "config": { "type": "object", "description": "Configuration details for the incentive." },
+        "active": { "type": "boolean", "description": "Whether the program is currently active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The time the program was created." }
+      },
+      "required": ["traderId", "name", "type", "active", "createdAt"]
+    },
+    "SystemLog": {
+      "title": "SystemLog",
+      "description": "Represents a system-level event log for administrative monitoring.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique identifier for the log." },
+        "type": { "type": "string", "enum": ["INFO", "WARN", "ERROR", "DEBUG", "SYSTEM"], "description": "The severity or type of the log." },
+        "message": { "type": "string", "description": "The log message." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "The time the event occurred." },
+        "metadata": { "type": "object", "description": "Additional context for the event." }
+      },
+      "required": ["type", "message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data."
+    },
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Product listings."
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Financial transaction history."
+    },
+    "/purchases/{purchaseId}": {
+      "schema": "Purchase",
+      "description": "Purchase reports and history."
+    },
+    "/payroll/{payrollId}": {
+      "schema": "Payroll",
+      "description": "Employee payroll records."
+    },
+    "/employees/{employeeId}": {
+      "schema": "Employee",
+      "description": "Employee directory records."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications."
+    },
+    "/linked_accounts/{accountId}": {
+      "schema": "LinkedAccount",
+      "description": "Linked payment accounts for users."
+    },
+    "/incentive_programs/{programId}": {
+      "schema": "IncentiveProgram",
+      "description": "Trader incentive and loyalty programs."
+    },
+    "/system_logs/{logId}": {
+      "schema": "SystemLog",
+      "description": "System-level event logs."
+    },
+    "/system_config/{configId}": {
+      "schema": "object",
+      "description": "Global system configuration."
+    },
+    "/platform/{configId}": {
+      "schema": "object",
+      "description": "Platform-wide configuration and monitoring."
+    }
+  }
+}

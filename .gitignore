@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+service-account.json
+firebase-applet-config.json
+server_logs.txt
